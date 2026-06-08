@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Laravel / external platform webhook URL (outbound reference) -->
+        <record id="partner_webhook_api_webhook_url" model="ir.config_parameter">
+            <field name="key">aslt.webhook_url</field>
+            <field name="value">https://www.referalplan.com/api/odoo/invoice-in-payment</field>
+        </record>
+
+        <!-- Shared secret for HMAC authentication on inbound webhooks -->
+        <record id="partner_webhook_api_webhook_secret" model="ir.config_parameter">
+            <field name="key">aslt.webhook_secret</field>
+            <field name="value">testsecret123</field>
+        </record>
+
+    </data>
+</odoo>

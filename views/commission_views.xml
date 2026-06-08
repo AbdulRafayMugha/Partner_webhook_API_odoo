@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Commission Level Views -->
+    <record id="view_commission_level_form" model="ir.ui.view">
+        <field name="name">commission.level.form</field>
+        <field name="model">commission.level</field>
+        <field name="arch" type="xml">
+            <form string="Commission Level">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="level"/>
+                            <field name="percentage"/>
+                            <field name="is_active"/>
+                        </group>
+                        <group>
+                            <field name="min_referrals"/>
+                            <field name="max_referrals"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_commission_level_tree" model="ir.ui.view">
+        <field name="name">commission.level.tree</field>
+        <field name="model">commission.level</field>
+        <field name="arch" type="xml">
+            <tree string="Commission Levels">
+                <field name="level"/>
+                <field name="percentage"/>
+                <field name="description"/>
+                <field name="is_active"/>
+                <field name="min_referrals"/>
+                <field name="max_referrals"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_commission_level" model="ir.actions.act_window">
+        <field name="name">Commission Levels</field>
+        <field name="res_model">commission.level</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Commission Record Views -->
+    <record id="view_commission_record_form" model="ir.ui.view">
+        <field name="name">commission.record.form</field>
+        <field name="model">commission.record</field>
+        <field name="arch" type="xml">
+            <form string="Commission Record">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="affiliate_id"/>
+                            <field name="invoice_id"/>
+                            <field name="level_id"/>
+                            <field name="level" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="rate" readonly="1"/>
+                            <field name="status"/>
+                            <field name="paid_at" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="payment_reference"/>
+                        <field name="paid_by" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="created_at" readonly="1"/>
+                        <field name="updated_at" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_commission_record_tree" model="ir.ui.view">
+        <field name="name">commission.record.tree</field>
+        <field name="model">commission.record</field>
+        <field name="arch" type="xml">
+            <tree string="Commission Records">
+                <field name="affiliate_id"/>
+                <field name="invoice_id"/>
+                <field name="level"/>
+                <field name="amount"/>
+                <field name="rate"/>
+                <field name="status"/>
+                <field name="paid_at"/>
+                <field name="created_at"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_commission_record_search" model="ir.ui.view">
+        <field name="name">commission.record.search</field>
+        <field name="model">commission.record</field>
+        <field name="arch" type="xml">
+            <search string="Commission Records">
+                <field name="affiliate_id"/>
+                <field name="invoice_id"/>
+                <field name="level"/>
+                <field name="status"/>
+                <filter string="Pending" name="pending" domain="[('status', '=', 'pending')]"/>
+                <filter string="Approved" name="approved" domain="[('status', '=', 'approved')]"/>
+                <filter string="Paid" name="paid" domain="[('status', '=', 'paid')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('status', '=', 'cancelled')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Affiliate" name="group_affiliate" context="{'group_by': 'affiliate_id'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
+                    <filter string="Level" name="group_level" context="{'group_by': 'level'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_commission_record" model="ir.actions.act_window">
+        <field name="name">Commission Records</field>
+        <field name="res_model">commission.record</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_commission_record_search"/>
+    </record>
+
+    <!-- Menu Items -->
+    <menuitem id="menu_commission_level"
+              name="Commission Levels"
+              parent="account.menu_finance_configuration"
+              action="action_commission_level"
+              sequence="98"/>
+
+    <menuitem id="menu_commission_record"
+              name="Commission Records"
+              parent="account.menu_finance"
+              action="action_commission_record"
+              sequence="99"/>
+</odoo>

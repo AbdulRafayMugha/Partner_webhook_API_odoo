@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_affiliate_referral,access_affiliate_referral,model_affiliate_referral,base.group_user,1,1,1,1
+access_commission_level,access_commission_level,model_commission_level,base.group_user,1,1,1,1
+access_commission_record,access_commission_record,model_commission_record,base.group_user,1,1,1,1
+access_affiliate_referral_manager,access_affiliate_referral_manager,model_affiliate_referral,account.group_account_manager,1,1,1,1
+access_commission_level_manager,access_commission_level_manager,model_commission_level,account.group_account_manager,1,1,1,1
+access_commission_record_manager,access_commission_record_manager,model_commission_record,account.group_account_manager,1,1,1,1

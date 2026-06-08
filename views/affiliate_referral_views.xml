@@ -1,0 +1,76 @@
+<odoo>
+    <!-- Form View -->
+    <record id="view_affiliate_referral_form" model="ir.ui.view">
+        <field name="name">affiliate.referral.form</field>
+        <field name="model">affiliate.referral</field>
+        <field name="arch" type="xml">
+            <form string="Affiliate Referral">
+                <header>
+                    <button name="action_mark_converted" string="Mark as Converted" type="object" class="btn-primary" attrs="{'invisible': [('status', '=', 'converted')]}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="reference_key"/>
+                            <field name="phone_number"/>
+                        </group>
+                        <group>
+                            <field name="status"/>
+                            <field name="invited_at"/>
+                            <field name="converted_at"/>
+                            <field name="conversion_value"/>
+                            <field name="commission_amount"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Related Invoices">
+                            <field name="invoice_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="amount_total"/>
+                                    <field name="state"/>
+                                    <field name="invoice_date"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree/List View -->
+    <record id="view_affiliate_referral_tree" model="ir.ui.view">
+        <field name="name">affiliate.referral.tree</field>
+        <field name="model">affiliate.referral</field>
+        <field name="arch" type="xml">
+            <tree string="Affiliate Referrals">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="reference_key"/>
+                <field name="status"/>
+                <field name="conversion_value"/>
+                <field name="commission_amount"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_affiliate_referral" model="ir.actions.act_window">
+        <field name="name">Affiliate Referrals</field>
+        <field name="res_model">affiliate.referral</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!-- Menu Item under Accounting → Configuration -->
+    <menuitem id="menu_affiliate_referral"
+          name="Affiliate Referrals"
+          parent="account.menu_finance_configuration"
+          action="action_affiliate_referral"
+          sequence="99"/>
+    
+</odoo>
